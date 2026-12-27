@@ -1,0 +1,861 @@
+/* ==========================================================================
+   In Absentia Wiki — Atmospheric Obsidian, Burnished Brass & Arcane Teal Theme
+   ========================================================================== */
+
+:root {
+    --ia-bg: #0c0e12;
+    --ia-bg-elevated: #12161e;
+    --ia-bg-card: #161b25;
+    --ia-bg-card-hover: #1c2230;
+    --ia-bg-code: #0f131a;
+    --ia-sidebar-bg: #0f1218;
+    --ia-border: rgba(212, 168, 83, 0.16);
+    --ia-border-strong: rgba(212, 168, 83, 0.34);
+    --ia-border-subtle: rgba(255, 255, 255, 0.07);
+
+    --ia-text: #e2e6ee;
+    --ia-text-muted: #9aa4b5;
+    --ia-text-faint: #6c7689;
+
+    --ia-gold: #d4a853;
+    --ia-gold-bright: #ebc576;
+    --ia-gold-soft: rgba(212, 168, 83, 0.12);
+
+    --ia-teal: #4ecdc4;
+    --ia-teal-soft: rgba(78, 205, 196, 0.12);
+
+    --ia-crimson: #d96b6b;
+    --ia-crimson-soft: rgba(217, 107, 107, 0.12);
+
+    --ia-sage: #6ec48c;
+    --ia-sage-soft: rgba(110, 196, 140, 0.12);
+
+    --ia-font-display: "Cinzel", Georgia, "Times New Roman", serif;
+    --ia-font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --ia-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --ia-radius: 10px;
+    --ia-radius-sm: 6px;
+    --ia-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    --ia-content-max: 860px;
+}
+
+/* Override mdBook dark themes (coal, navy, ayu) to use In Absentia's palette */
+.coal,
+.navy,
+.ayu {
+    --bg: var(--ia-bg);
+    --fg: var(--ia-text);
+    --sidebar-bg: var(--ia-sidebar-bg);
+    --sidebar-fg: #c9d1df;
+    --sidebar-non-existant: var(--ia-text-faint);
+    --sidebar-active: var(--ia-gold-bright);
+    --sidebar-spacer: rgba(212, 168, 83, 0.14);
+    --scrollbar: rgba(212, 168, 83, 0.25);
+    --icons: #8d97a8;
+    --icons-hover: var(--ia-gold-bright);
+    --links: var(--ia-gold-bright);
+    --inline-code-color: #7ee2db;
+    --theme-popup-bg: var(--ia-bg-card);
+    --theme-popup-border: var(--ia-border-strong);
+    --theme-hover: var(--ia-bg-card-hover);
+    --quote-bg: rgba(212, 168, 83, 0.06);
+    --quote-border: var(--ia-gold);
+    --table-border-color: var(--ia-border-subtle);
+    --table-header-bg: #171c26;
+    --table-alternate-bg: rgba(255, 255, 255, 0.02);
+    --searchbar-border-color: var(--ia-border-strong);
+    --searchbar-bg: var(--ia-bg-card);
+    --searchbar-fg: var(--ia-text);
+    --searchbar-shadow-color: rgba(0, 0, 0, 0.55);
+    --searchresults-header-fg: var(--ia-gold-bright);
+    --searchresults-border-color: var(--ia-border);
+    --searchresults-li-bg: rgba(212, 168, 83, 0.08);
+    --search-mark-bg: rgba(78, 205, 196, 0.28);
+}
+
+/* Polite light-theme overrides in case a reader explicitly selects Light or Rust */
+.light,
+.rust {
+    --ia-bg: #f6f3ec;
+    --ia-bg-elevated: #eee9de;
+    --ia-bg-card: #fbf9f4;
+    --ia-bg-card-hover: #f2ede2;
+    --ia-bg-code: #ece6d9;
+    --ia-border: rgba(138, 102, 34, 0.22);
+    --ia-border-strong: rgba(138, 102, 34, 0.42);
+    --ia-border-subtle: rgba(28, 32, 42, 0.1);
+    --ia-text: #1f2430;
+    --ia-text-muted: #525b6c;
+    --ia-text-faint: #7b8496;
+    --ia-gold: #9a6e1c;
+    --ia-gold-bright: #7d5610;
+    --ia-gold-soft: rgba(154, 110, 28, 0.1);
+    --ia-teal: #177e78;
+    --ia-teal-soft: rgba(23, 126, 120, 0.1);
+    --ia-crimson: #b23b3b;
+    --ia-crimson-soft: rgba(178, 59, 59, 0.1);
+    --ia-sage: #2d7d4d;
+    --ia-sage-soft: rgba(45, 125, 77, 0.1);
+    --ia-shadow: 0 8px 24px rgba(31, 36, 48, 0.08);
+}
+
+/* ==========================================================================
+   Base Typography & Page Chrome
+   ========================================================================== */
+
+html {
+    font-family: var(--ia-font-body);
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--fg);
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+}
+
+.coal body,
+.navy body,
+.ayu body {
+    background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(212, 168, 83, 0.07), transparent 65%),
+        radial-gradient(ellipse 60% 35% at 90% 10%, rgba(78, 205, 196, 0.045), transparent 60%);
+    background-attachment: fixed;
+}
+
+.content main {
+    max-width: var(--ia-content-max);
+    margin: 0 auto;
+    padding-bottom: 3rem;
+}
+
+#mdbook-menu-bar,
+#menu-bar {
+    border-bottom: 1px solid var(--ia-border);
+    backdrop-filter: blur(10px);
+}
+
+.menu-title {
+    font-family: var(--ia-font-display);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    font-size: 1.35rem;
+    color: var(--ia-gold-bright);
+}
+
+/* Headings */
+main h1,
+main h2,
+main h3 {
+    font-family: var(--ia-font-display);
+    letter-spacing: 0.025em;
+    font-weight: 600;
+    color: var(--fg);
+}
+
+main h1 {
+    font-size: 2.2rem;
+    line-height: 1.22;
+    margin-top: 0.5rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--ia-border);
+}
+
+main h2 {
+    font-size: 1.52rem;
+    margin-top: 2.4rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--ia-border-subtle);
+}
+
+main h3 {
+    font-size: 1.18rem;
+    margin-top: 1.75rem;
+    margin-bottom: 0.55rem;
+    color: var(--ia-gold-bright);
+}
+
+main a {
+    color: var(--ia-gold-bright);
+    text-decoration-color: rgba(212, 168, 83, 0.4);
+    text-underline-offset: 3px;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+main a:hover {
+    color: var(--ia-teal);
+    text-decoration-color: var(--ia-teal);
+}
+
+/* Code & Preformatted Blocks */
+code,
+pre {
+    font-family: var(--ia-font-mono);
+}
+
+:not(pre) > code {
+    background-color: var(--ia-bg-code);
+    border: 1px solid var(--ia-border-subtle);
+    border-radius: 4px;
+    padding: 0.14em 0.42em;
+    font-size: 0.87em;
+}
+
+pre {
+    background-color: var(--ia-bg-code) !important;
+    border: 1px solid var(--ia-border);
+    border-radius: var(--ia-radius-sm);
+    padding: 1rem 1.15rem;
+    overflow-x: auto;
+    line-height: 1.55;
+}
+
+pre > code {
+    background: transparent !important;
+    border: 0;
+    padding: 0;
+    font-size: 0.86rem;
+}
+
+/* Tables */
+main table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.35rem 0 1.65rem;
+    font-size: 0.94rem;
+    border: 1px solid var(--ia-border);
+    border-radius: var(--ia-radius-sm);
+    overflow: hidden;
+}
+
+main table thead th {
+    background: var(--ia-bg-card);
+    color: var(--ia-gold-bright);
+    font-family: var(--ia-font-display);
+    font-size: 0.86rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 0.72rem 0.9rem;
+    border-bottom: 1px solid var(--ia-border-strong);
+}
+
+main table tbody td {
+    padding: 0.68rem 0.9rem;
+    border-top: 1px solid var(--ia-border-subtle);
+    vertical-align: top;
+}
+
+main table tbody tr:hover {
+    background: rgba(212, 168, 83, 0.04);
+}
+
+/* Blockquotes */
+main blockquote {
+    margin: 1.25rem 0;
+    padding: 0.85rem 1.2rem;
+    border-left: 3px solid var(--ia-gold);
+    background: var(--ia-gold-soft);
+    border-radius: 0 var(--ia-radius-sm) var(--ia-radius-sm) 0;
+    color: var(--ia-text);
+}
+
+/* ==========================================================================
+   Sidebar Enhancements
+   ========================================================================== */
+
+#mdbook-sidebar,
+#sidebar {
+    border-right: 1px solid var(--ia-border);
+}
+
+#mdbook-sidebar .part-title,
+#sidebar .part-title {
+    font-family: var(--ia-font-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--ia-gold);
+    margin-top: 1.35rem;
+    margin-bottom: 0.35rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--ia-border-subtle);
+}
+
+#mdbook-sidebar .chapter li.chapter-item a,
+#sidebar .chapter li.chapter-item a {
+    border-radius: 6px;
+    padding: 0.32rem 0.55rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#mdbook-sidebar .chapter li.chapter-item a:hover,
+#sidebar .chapter li.chapter-item a:hover {
+    background: rgba(212, 168, 83, 0.08);
+    color: var(--ia-gold-bright);
+}
+
+#mdbook-sidebar .chapter li.chapter-item a.active,
+#sidebar .chapter li.chapter-item a.active {
+    background: rgba(212, 168, 83, 0.14);
+    color: var(--ia-gold-bright);
+    font-weight: 600;
+    border-left: 2px solid var(--ia-gold);
+}
+
+.ia-sidebar-search {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0.25rem 0 1rem;
+    padding: 0.55rem 0.75rem;
+    background: var(--ia-bg-card);
+    color: var(--ia-text-muted);
+    border: 1px solid var(--ia-border);
+    border-radius: var(--ia-radius-sm);
+    font-family: var(--ia-font-body);
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.ia-sidebar-search:hover {
+    border-color: var(--ia-border-strong);
+    color: var(--ia-text);
+    background: var(--ia-bg-card-hover);
+}
+
+.ia-sidebar-search kbd {
+    font-family: var(--ia-font-mono);
+    font-size: 0.74rem;
+    padding: 0.1rem 0.42rem;
+    border-radius: 4px;
+    background: var(--ia-bg);
+    border: 1px solid var(--ia-border-strong);
+    color: var(--ia-gold-bright);
+}
+
+/* ==========================================================================
+   Breadcrumbs Trail
+   ========================================================================== */
+
+.ia-trail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.42rem;
+    margin: 0 0 1.15rem;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.84rem;
+    color: var(--ia-text-muted);
+    background: var(--ia-bg-elevated);
+    border: 1px solid var(--ia-border-subtle);
+    border-radius: var(--ia-radius-sm);
+}
+
+.ia-trail a {
+    color: var(--ia-text-muted);
+    text-decoration: none;
+}
+
+.ia-trail a:hover {
+    color: var(--ia-gold-bright);
+}
+
+.ia-trail-divider {
+    color: var(--ia-gold);
+    opacity: 0.75;
+    user-select: none;
+}
+
+.ia-trail [aria-current="page"] {
+    color: var(--ia-gold-bright);
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   Landing Hero & Quick-Glance Strip
+   ========================================================================== */
+
+.ia-hero {
+    position: relative;
+    padding: 2.3rem 2.2rem 2rem;
+    margin: 0.5rem 0 2rem;
+    border-radius: var(--ia-radius);
+    border: 1px solid var(--ia-border-strong);
+    background:
+        radial-gradient(circle at 14% 18%, rgba(212, 168, 83, 0.16), transparent 52%),
+        radial-gradient(circle at 88% 82%, rgba(78, 205, 196, 0.12), transparent 48%),
+        linear-gradient(145deg, #141923 0%, #0e1118 100%);
+    box-shadow: var(--ia-shadow);
+    overflow: hidden;
+}
+
+.light .ia-hero,
+.rust .ia-hero {
+    background:
+        radial-gradient(circle at 14% 18%, rgba(154, 110, 28, 0.14), transparent 52%),
+        radial-gradient(circle at 88% 82%, rgba(23, 126, 120, 0.1), transparent 48%),
+        linear-gradient(145deg, #fbf8f1 0%, #efe9dc 100%);
+}
+
+.ia-hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--ia-font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ia-teal);
+    background: var(--ia-teal-soft);
+    border: 1px solid rgba(78, 205, 196, 0.3);
+    padding: 0.28rem 0.72rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+}
+
+.ia-hero h1 {
+    font-family: var(--ia-font-display);
+    font-size: 2.6rem;
+    line-height: 1.15;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    border: 0;
+    color: var(--ia-gold-bright);
+    letter-spacing: 0.04em;
+}
+
+.ia-hero-lead {
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: var(--ia-text);
+    max-width: 64ch;
+    margin: 0 0 1.45rem;
+}
+
+.ia-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.ia-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.62rem 1.18rem;
+    border-radius: var(--ia-radius-sm);
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.ia-btn--primary {
+    background: linear-gradient(135deg, var(--ia-gold) 0%, #b88933 100%);
+    color: #0c0e12 !important;
+    box-shadow: 0 4px 16px rgba(212, 168, 83, 0.24);
+}
+
+.ia-btn--primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(212, 168, 83, 0.36);
+    color: #0c0e12 !important;
+}
+
+.ia-btn--ghost {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ia-text) !important;
+    border: 1px solid var(--ia-border-strong);
+}
+
+.ia-btn--ghost:hover {
+    background: var(--ia-gold-soft);
+    color: var(--ia-gold-bright) !important;
+    transform: translateY(-1px);
+}
+
+.ia-hero-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--ia-border);
+}
+
+.ia-hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.ia-hero-stat-label {
+    font-family: var(--ia-font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ia-text-muted);
+}
+
+.ia-hero-stat-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ia-text);
+}
+
+/* ==========================================================================
+   Topic Cards Grid
+   ========================================================================== */
+
+.ia-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin: 1.35rem 0 2rem;
+}
+
+.ia-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 1.25rem 1.15rem;
+    background: var(--ia-bg-card);
+    border: 1px solid var(--ia-border);
+    border-top: 2px solid var(--ia-gold);
+    border-radius: var(--ia-radius);
+    text-decoration: none !important;
+    color: var(--ia-text) !important;
+    transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ia-card:hover {
+    transform: translateY(-3px);
+    background: var(--ia-bg-card-hover);
+    border-color: var(--ia-border-strong);
+    box-shadow: var(--ia-shadow);
+}
+
+.ia-card--teal {
+    border-top-color: var(--ia-teal);
+}
+
+.ia-card-kicker {
+    font-family: var(--ia-font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ia-gold);
+    margin-bottom: 0.35rem;
+}
+
+.ia-card--teal .ia-card-kicker {
+    color: var(--ia-teal);
+}
+
+.ia-card-title {
+    font-family: var(--ia-font-display);
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--ia-text);
+    margin: 0 0 0.45rem;
+}
+
+.ia-card-desc {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--ia-text-muted);
+    margin: 0;
+    flex-grow: 1;
+}
+
+.ia-card-arrow {
+    margin-top: 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ia-gold-bright);
+}
+
+.ia-card--teal .ia-card-arrow {
+    color: var(--ia-teal);
+}
+
+/* ==========================================================================
+   Callouts & Status Badges
+   ========================================================================== */
+
+.ia-callout {
+    margin: 1.4rem 0;
+    padding: 1rem 1.2rem;
+    border-radius: var(--ia-radius-sm);
+    border: 1px solid var(--ia-border);
+    border-left: 4px solid var(--ia-gold);
+    background: var(--ia-bg-card);
+}
+
+.ia-callout-title {
+    font-family: var(--ia-font-display);
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ia-gold-bright);
+    margin: 0 0 0.42rem;
+}
+
+.ia-callout p:last-child,
+.ia-callout ul:last-child {
+    margin-bottom: 0;
+}
+
+.ia-callout--status {
+    border-left-color: var(--ia-teal);
+    background: linear-gradient(90deg, var(--ia-teal-soft), var(--ia-bg-card) 42%);
+}
+.ia-callout--status .ia-callout-title {
+    color: var(--ia-teal);
+}
+
+.ia-callout--lore {
+    border-left-color: var(--ia-gold);
+    background: linear-gradient(90deg, var(--ia-gold-soft), var(--ia-bg-card) 42%);
+}
+
+.ia-callout--warning {
+    border-left-color: var(--ia-crimson);
+    background: linear-gradient(90deg, var(--ia-crimson-soft), var(--ia-bg-card) 42%);
+}
+.ia-callout--warning .ia-callout-title {
+    color: var(--ia-crimson);
+}
+
+.ia-callout--tip {
+    border-left-color: var(--ia-sage);
+    background: linear-gradient(90deg, var(--ia-sage-soft), var(--ia-bg-card) 42%);
+}
+.ia-callout--tip .ia-callout-title {
+    color: var(--ia-sage);
+}
+
+.ia-badge {
+    display: inline-block;
+    font-family: var(--ia-font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.16rem 0.52rem;
+    border-radius: 999px;
+    vertical-align: middle;
+}
+
+.ia-badge--implemented {
+    background: var(--ia-sage-soft);
+    color: var(--ia-sage);
+    border: 1px solid rgba(110, 196, 140, 0.35);
+}
+
+.ia-badge--wip {
+    background: var(--ia-teal-soft);
+    color: var(--ia-teal);
+    border: 1px solid rgba(78, 205, 196, 0.35);
+}
+
+.ia-badge--designed {
+    background: var(--ia-gold-soft);
+    color: var(--ia-gold-bright);
+    border: 1px solid rgba(212, 168, 83, 0.35);
+}
+
+.ia-badge--open {
+    background: var(--ia-crimson-soft);
+    color: var(--ia-crimson);
+    border: 1px solid rgba(217, 107, 107, 0.35);
+}
+
+/* ==========================================================================
+   Lifecycle / Flow Strip
+   ========================================================================== */
+
+.ia-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 1.25rem 0 1.5rem;
+    padding: 0.9rem 1rem;
+    background: var(--ia-bg-code);
+    border: 1px solid var(--ia-border);
+    border-radius: var(--ia-radius-sm);
+    font-family: var(--ia-font-mono);
+    font-size: 0.8rem;
+}
+
+.ia-flow-step {
+    padding: 0.28rem 0.62rem;
+    border-radius: 4px;
+    background: var(--ia-bg-card);
+    border: 1px solid var(--ia-border-strong);
+    color: var(--ia-gold-bright);
+    font-weight: 500;
+}
+
+.ia-flow-step--paused {
+    border-style: dashed;
+    border-color: var(--ia-teal);
+    color: var(--ia-teal);
+}
+
+.ia-flow-arrow {
+    color: var(--ia-text-faint);
+    user-select: none;
+}
+
+/* ==========================================================================
+   On-Page Table of Contents (Desktop Right Rail)
+   ========================================================================== */
+
+.ia-sidetoc {
+    display: none;
+}
+
+@media (min-width: 1380px) {
+    .ia-sidetoc {
+        display: block;
+        position: fixed;
+        top: 5.5rem;
+        right: 1.5rem;
+        width: 220px;
+        max-height: calc(100vh - 8rem);
+        overflow-y: auto;
+        padding: 0.75rem 0.85rem;
+        background: rgba(18, 22, 30, 0.78);
+        border: 1px solid var(--ia-border-subtle);
+        border-radius: var(--ia-radius-sm);
+        backdrop-filter: blur(8px);
+        z-index: 10;
+    }
+
+    .light .ia-sidetoc,
+    .rust .ia-sidetoc {
+        background: rgba(251, 249, 244, 0.9);
+    }
+
+    .ia-sidetoc-label {
+        font-family: var(--ia-font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--ia-gold);
+        margin: 0 0 0.5rem;
+    }
+
+    .ia-pagetoc {
+        display: flex;
+        flex-direction: column;
+        gap: 0.22rem;
+    }
+
+    .ia-pagetoc a {
+        display: block;
+        font-size: 0.8rem;
+        line-height: 1.38;
+        color: var(--ia-text-muted);
+        text-decoration: none;
+        padding: 0.18rem 0 0.18rem 0.55rem;
+        border-left: 2px solid transparent;
+        transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ia-pagetoc a:hover {
+        color: var(--ia-text);
+    }
+
+    .ia-pagetoc a.active {
+        color: var(--ia-gold-bright);
+        border-left-color: var(--ia-gold);
+        font-weight: 500;
+    }
+
+    .ia-pagetoc a.ia-toc-h3 {
+        padding-left: 1.15rem;
+        font-size: 0.76rem;
+    }
+}
+
+/* ==========================================================================
+   Section / Subpage Footer
+   ========================================================================== */
+
+.ia-subpage-footer {
+    margin-top: 2.75rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--ia-bg-elevated);
+    border: 1px solid var(--ia-border);
+    border-radius: var(--ia-radius);
+}
+
+.ia-subpage-footer-title {
+    font-family: var(--ia-font-display);
+    font-size: 0.84rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ia-gold);
+    margin: 0 0 0.65rem;
+}
+
+.ia-subpage-footer ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.45rem 1rem;
+}
+
+.ia-subpage-footer li a {
+    display: block;
+    padding: 0.35rem 0.55rem;
+    border-radius: 4px;
+    color: var(--ia-text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.ia-subpage-footer li a:hover {
+    background: var(--ia-gold-soft);
+    color: var(--ia-gold-bright);
+}
+
+.ia-subpage-footer li a[aria-current="page"] {
+    color: var(--ia-gold-bright);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 720px) {
+    .ia-hero {
+        padding: 1.5rem 1.25rem 1.35rem;
+    }
+
+    .ia-hero h1 {
+        font-size: 1.9rem;
+    }
+
+    .ia-cards {
+        grid-template-columns: 1fr;
+    }
+
+    main table {
+        display: block;
+        overflow-x: auto;
+    }
+}

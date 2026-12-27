@@ -18,6 +18,7 @@ composer.lock
 # docs
 /build
 .phpdoc
+/wiki/book
 
 # php-cs-fixer
 .php_cs.cache
